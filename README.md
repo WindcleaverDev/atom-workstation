@@ -140,10 +140,10 @@ flowchart TD
 
 Prepare a fresh Ubuntu 24.04 LTS **x86_64 WSL2** distribution with a regular user, a writable Linux home directory, Bash, Git, Python 3 with `tomllib`, network access and permission to use `sudo`. Windows interop is needed for opening documents from Fish. A graphical Linux application environment is needed to use Obsidian. The installer expects WSL to exist already.
 
-The GitHub remote has yet to be created. Replace the quoted placeholder below with its eventual clone URL. For a private repository, arrange GitHub access **before cloning**, using your own authorized SSH setup or HTTPS credential helper. Keep credentials outside the URL, checkout and shell examples. If needed, create the parent directory with `mkdir -p ~/projects`.
+The ATOM workstation repository is hosted on GitHub. For a private repository, arrange GitHub access **before cloning**, using your own authorized SSH setup or HTTPS credential helper. Keep credentials outside the URL, checkout and shell examples. If needed, create the parent directory with `mkdir -p ~/projects`.
 
 ```bash
-git clone '<repository-url>' ~/projects/atom-workstation
+git clone 'https://github.com/WindcleaverDev/atom-workstation.git' ~/projects/atom-workstation
 cd ~/projects/atom-workstation
 bash install.sh
 ```
