@@ -1,0 +1,168 @@
+[atom]
+name = "ATOM"
+version = "0.1.0"
+description = "Terminal-first human-LLM research workstation"
+
+[platform]
+distribution = "Ubuntu"
+release = "24.04"
+architecture = "x86_64"
+environment = "WSL2"
+
+[paths]
+projects = "~/projects"
+repository = "~/projects/atom-workstation"
+
+# System-managed packages.
+# Installed through Ubuntu's package manager.
+# Versions below describe the reference environment.
+
+[apt]
+packages = [
+    "git",
+    "fish",
+    "curl",
+    "wget",
+    "build-essential",
+    "unzip",
+    "ca-certificates",
+    "jq",
+    "golang-go",
+    "python3",
+    "python3-venv",
+    "ripgrep",
+    "fd-find",
+    "fzf",
+    "zoxide",
+    "poppler-utils",
+    "ffmpeg",
+]
+
+[reference_versions]
+git = "2.43.0"
+fish = "3.7.0"
+python = "3.12.3"
+ripgrep = "14.1.0"
+fd = "9.0.0"
+fzf = "0.44.1"
+zoxide = "0.9.3"
+
+# Independently installed tools.
+
+[tools.nvim]
+version = "0.13.0"
+repository = "https://github.com/neovim/neovim"
+install_path = "/opt/nvim-linux-x86_64"
+
+[tools.zellij]
+version = "0.46.1"
+repository = "https://github.com/zellij-org/zellij"
+
+[tools.yazi]
+version = "26.9.1"
+repository = "https://github.com/sxyazi/yazi"
+
+[tools.uv]
+version = "0.13.15"
+repository = "https://github.com/astral-sh/uv"
+
+[tools.nvm]
+version = "0.40.1"
+repository = "https://github.com/nvm-sh/nvm"
+
+[tools.node]
+version = "26.15.0"
+
+[tools.npm]
+version = "11.21.3"
+
+[tools.quarto]
+version = "1.11.9"
+repository = "https://github.com/quarto-dev/quarto-cli"
+
+[tools.obsidian]
+version = "1.15.1"
+repository = "https://github.com/obsidianmd/obsidian-releases"
+
+# Global npm packages.
+
+[npm_packages]
+"@anthropic-ai/claude-code" = "2.1.352"
+"@openai/codex" = "0.178.0"
+"agent-browser" = "0.45.1"
+"ccusage" = "20.1.3"
+
+[optional_npm_packages]
+"backlog.md" = "1.57.4"
+
+# Browser automation.
+
+[browser]
+provider = "Chrome for Testing"
+reference_version = "159.0.8154.107"
+manager = "agent-browser"
+
+# Obsidian community plugins.
+
+[obsidian_plugins.editor-width-slider]
+version = "1.0.5"
+author = "MugishoMp"
+
+# Windows-side components.
+
+[windows]
+terminal = "Alacritty"
+font = "JetBrainsMono Nerd Font Mono"
+editor = "Visual Studio Code"
+
+# Shared agent skills.
+
+[skills]
+names = [
+    "pdf",
+    "docx",
+    "xlsx",
+    "pptx",
+    "skill-creator",
+    "grill-me",
+    "agent-browser",
+    "marimo-pair",
+    "targeted-research",
+    "data-discovery",
+]
+
+# ============================================================
+# Verified release assets
+# Platform: Ubuntu 24.04 LTS / x86_64
+# Digests obtained from official GitHub release metadata
+# ============================================================
+
+[assets.nvim]
+tag = "v0.13.0"
+filename = "nvim-linux-x86_64.tar.gz"
+sha256 = "c5729f72f4e1928b5a986237f6b9e0751471724734389c3d6110dab857a805a0"
+
+[assets.zellij]
+tag = "v0.46.1"
+filename = "zellij-x86_64-unknown-linux-gnu.tar.gz"
+sha256 = "5bbfb977f383b78e9c3cc9342511f9a84d05f2283fb53f158737dcea2d59e2a6"
+
+[assets.yazi]
+tag = "v26.9.1"
+filename = "yazi-x86_64-unknown-linux-gnu.zip"
+sha256 = "a02fe91d3304294048c681f010f1100856872a4e98ecf6927328e888d40a6ad2"
+
+[assets.uv]
+tag = "0.13.15"
+filename = "uv-x86_64-unknown-linux-gnu.tar.gz"
+sha256 = "0bfe1e1319fcf977189b2cae1e39de6525f9412714a580b5c6d209d03e7dceab"
+
+[assets.quarto]
+tag = "v1.11.9"
+filename = "quarto-1.11.9-linux-amd64.deb"
+sha256 = "64078d1623d9ab89da766591f3410a0756f3737a37efb0897c7e84b863bf092a"
+
+[assets.obsidian]
+tag = "v1.15.1"
+filename = "obsidian_1.15.1_amd64.deb"
+sha256 = "f77b6dfc8c040214f2febad2b1b9b051b6a838a47b0f4fb90a31cfcb79b8fcec"

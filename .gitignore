@@ -1,0 +1,46 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node artifacts
+node_modules/
+
+# Private ATOM research records
+.atom/
+*.jsonl
+
+# Credentials and authentication
+.env
+.env.*
+!.env.example
+auth.json
+credentials.json
+.credentials.json
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.ssh/
+
+# Local state and history
+fish_history
+fish_variables
+history.json
+history.jsonl
+sessions/
+transcripts/
+
+# Generated files and caches
+html_render/
+.cache/
+*.log
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db

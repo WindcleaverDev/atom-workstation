@@ -1,0 +1,25 @@
+{
+  "theme": "auto",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 __ATOM_ROOT__/hooks/turn_start.py"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 __ATOM_ROOT__/hooks/turn_stop.py"
+          }
+        ]
+      }
+    ]
+  }
+}
