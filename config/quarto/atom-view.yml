@@ -1,0 +1,5 @@
+format:
+  html:
+    theme: darkly
+    toc: true
+    embed-resources: true

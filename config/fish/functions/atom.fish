@@ -88,9 +88,7 @@ function atom --description "ATOM workstation CLI"
                 quarto render (basename "$target") \
                     --to html \
                     --output "$render_name" \
-                    -M theme:darkly \
-                    -M toc:true \
-                    -M embed-resources:true
+                    --metadata-file "$HOME/projects/atom-workstation/config/quarto/atom-view.yml"
 
                 set -l render_status $status
                 popd >/dev/null
