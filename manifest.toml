@@ -129,6 +129,7 @@ names = [
     "marimo-pair",
     "targeted-research",
     "data-discovery",
+    "frontend-slides",
 ]
 
 # ============================================================
