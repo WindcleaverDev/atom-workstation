@@ -205,8 +205,8 @@ atom-workstation/
 │   ├── nvim/                      LazyVim starter, init.lua, lazyvim.json, lockfile
 │   │   └── lua/                   config/ for setup and keymaps, plugins/ for specs
 │   ├── obsidian/                  App, appearance, core plugin and graph settings
-│   └── zellij/                    config.kdl and themes/atom.kdl
-└── skills/                        Ten agent-readable directories listed below
+│   └── zellij/                    config.kdl, themes/atom.kdl and layouts/atom.kdl
+└── skills/                        Eleven agent-readable directories listed below
 ```
 
 The agent JSON examples contain `__ATOM_ROOT__` placeholders. Deployment constructs commands with the actual repository path in Python. Skill directories can include references, scripts, schemas, templates and license notices. Keep each directory intact. Generated project files have a separate [project layout](#project-lifecycle).
@@ -220,6 +220,7 @@ Versions below describe v0.1.0. **Pin** means the installer requests and checks 
 | Neovim | 0.13.0 pin | Terminal editor | Checked tarball in `/opt/nvim-linux-x86_64`, config in `~/.config/nvim` |
 | LazyVim, lazy.nvim and plugins | Individual Git commits | Editor defaults, plugin management, project picker | Bootstrap from Neovim, restore from `config/nvim/lazy-lock.json`, check Git trees in the Neovim data directory |
 | Zellij | 0.46.1 pin | Terminal sessions, tabs and panes | Checked tarball into `~/.local/bin`, config in `~/.config/zellij` |
+| zellij-datetime | 0.22.0 pin | Date, time and timezone display | SHA-256-verified local WASM plugin |
 | Yazi and ya | 26.9.1 pin | File manager and companion CLI | Checked ZIP into `/usr/local/bin`, Fish integration in `functions/y.fish` |
 | uv and uvx | 0.13.15 pin | Python projects and tool execution | Checked tarball into `~/.local/bin`, project metadata in `pyproject.toml` |
 | NVM | 0.40.1 pin | Select Node distribution | Git tag in `~/.nvm` |
@@ -252,7 +253,11 @@ Versions below describe v0.1.0. **Pin** means the installer requests and checks 
 
 Alacritty launches `wsl.exe --cd ~`. Its supplied configuration uses a maximized window, a dark palette and the named Nerd Font at size 12. It opens the default WSL distribution, so verify which distribution is default when several are installed. Fish provides a working-directory and Git-aware prompt, pipeline status, the `atom` and `y` functions, and a `wsl-off` abbreviation expanding to `wsl.exe --shutdown`. That command shuts down WSL and ends its live processes.
 
-Start a named workspace with `zellij --session field-study`. Tabs group activities, while panes place programs side by side within a tab. From a pane, `zellij action new-tab --name notes` creates another tab and `zellij action new-pane` opens a pane. Check the status bar for mode-specific bindings. ATOM selects the **unlock-first** preset and its own `atom` theme. Many other settings in the KDL file are commented examples. In particular, ATOM does not configure automatic startup of one fixed session.
+Start a named workspace with `zellij attach --create field-study`. Tabs group activities, while panes place programs side by side within a tab. From a pane, `zellij action new-tab --name notes` creates another tab and `zellij action new-pane` opens a pane. Check the status bar for mode-specific bindings. ATOM selects the **unlock-first** preset and its own `atom` theme. Many other settings in the KDL file are commented examples. In particular, ATOM does not configure automatic startup of one fixed session.
+
+**ATOM clock.** The default layout includes a local zellij-datetime plugin in the top-right corner of each tab. It displays the date and time in IST by default. Left-click cycles through IST, UTC and fixed EST (UTC-5, without daylight-saving adjustment). The clock refreshes automatically, including after session reattachment. Right-click timestamp insertion is disabled.
+
+The installer downloads the pinned v0.22.0 WASM release, verifies its SHA-256 checksum and installs it under `~/.config/zellij/plugins/`. No remote plugin download is required during session startup. The layout assumes the standard `~/.config` directory.
 
 Detach to leave processes running while WSL stays up. Use `zellij list-sessions` and `zellij attach field-study` to return. Zellij can serialize session layouts and working directories. After a WSL shutdown, inspect the available sessions and decide which commands to restart. A restored pane cannot recover a live Python kernel or an in-memory agent process.
 
@@ -450,7 +455,7 @@ The following walkthrough uses a synthetic project about observation intervals. 
 **1. Start and establish direction.**
 
 ```fish
-zellij --session interval-study
+zellij attach --create interval-study
 # Inside the new session
 atom create
 # Project name: interval-study
@@ -627,5 +632,7 @@ The workstation also builds on the Ubuntu and WSL environments, Alacritty, Fish,
 | PDF and Office-format skills | Each directory ships license text and its own instructions or helpers. A specific upstream release or commit is not recorded there. [PDF notice](skills/pdf/LICENSE.txt) · [DOCX notice](skills/docx/LICENSE.txt) · [XLSX notice](skills/xlsx/LICENSE.txt) · [PPTX notice](skills/pptx/LICENSE.txt) |
 | targeted-research and data-discovery | The local directories contain their instructions without a separate upstream attribution or license file. |
 | frontend-slides | MIT license. Adapted from [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides). See [LICENSE](skills/frontend-slides/LICENSE) and [UPSTREAM.md](skills/frontend-slides/UPSTREAM.md) for provenance and ATOM modifications. |
+
+The clock plugin is provided by [h1romas4/zellij-datetime](https://github.com/h1romas4/zellij-datetime) under the MIT license. ATOM pins release v0.22.0 and its source revision in the manifest. The SHA-256 digest was calculated from the locally tested release binary. Source review was preliminary; independent build provenance and transitive dependencies have not been fully audited.
 
 Retain existing notices alongside their components. This manual assigns no license to ATOM itself. Licensing, provenance and redistribution of the assembled repository require separate review before publication.

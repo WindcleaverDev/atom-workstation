@@ -73,7 +73,6 @@ For the active shell bindings run `bind`. The ATOM shell files include the [Yazi
 
 | Shell command | Action | Where / when |
 |---|---|---|
-| `zellij --session field-study` | Start a new named session | Outer shell |
 | `zellij list-sessions` | List available sessions | Outer shell, including after reopening WSL |
 | `zellij attach field-study` | Attach to a named session | Outer shell |
 | `zellij attach --create field-study` | Attach or create if absent | Outer shell, useful daily entry point |
@@ -98,6 +97,16 @@ For the active shell bindings run `bind`. The ATOM shell files include the [Yazi
 | **Alt+n**, **Alt+f**, **Alt+h/j/k/l** | New pane, toggle floats, move focus | Locked **and** Normal. Horizontal focus can cross a tab boundary. |
 | **Click**, **double-/triple-click content**, **left-drag** | Focus a pane, select text units, select a range | Mouse over pane. Interactive programs may handle the mouse themselves. |
 | **Double-click frame**, **wheel** | Toggle pane fullscreen / scroll the pane | Zellij mouse mode. Copy-on-select and clipboard delivery depend on terminal support. |
+
+### ATOM clock
+
+| Action | Result |
+| --- | --- |
+| Left-click clock | Cycle IST, UTC and fixed EST |
+| Wait until the next minute | Automatic time refresh |
+| Right-click clock | Timestamp insertion disabled |
+
+The clock appears automatically in new sessions and tabs using the ATOM default layout.
 
 Separate projects can each have an active agent. Keep **one active agent per project**, even across tabs, panes or sessions. After WSL shutdown, a resurrected layout still needs its working processes restarted. To inspect the exact bindings offline, run `zellij setup --dump-keybinds unlock-first`. [Repository preset selection](config/zellij/config.kdl)
 

@@ -167,3 +167,17 @@ sha256 = "64078d1623d9ab89da766591f3410a0756f3737a37efb0897c7e84b863bf092a"
 tag = "v1.15.1"
 filename = "obsidian_1.15.1_amd64.deb"
 sha256 = "f77b6dfc8c040214f2febad2b1b9b051b6a838a47b0f4fb90a31cfcb79b8fcec"
+
+# Zellij clock plugin
+# SHA-256 recorded from the locally tested release artifact.
+
+[tools.zellij_datetime]
+version = "0.22.0"
+repository = "https://github.com/h1romas4/zellij-datetime"
+commit = "1554de37930af81ef992b101c449baa1ad1c73a8"
+license = "MIT"
+
+[assets.zellij_datetime]
+tag = "v0.22.0"
+filename = "zellij-datetime.wasm"
+sha256 = "df2111056ce8e66374a521c47f3aaf7f63499020c8b82c444a6f7dd6fe50c04f"

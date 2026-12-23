@@ -496,3 +496,5 @@ web_client {
 // mode_hints_when_bars_hidden false
 keybinds preset="unlock-first"
 theme "atom"
+
+default_layout "atom"

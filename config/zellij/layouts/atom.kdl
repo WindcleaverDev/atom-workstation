@@ -1,0 +1,37 @@
+
+layout {
+    default_tab_template {
+        pane size=1 split_direction="vertical" {
+            pane size="70%" borderless=true {
+                plugin location="zellij:tab-bar"
+            }
+            pane size="30%" borderless=true {
+                plugin location="file:~/.config/zellij/plugins/zellij-datetime.wasm" {
+                    timezone1 "IST/+5.5"
+                    timezone2 "UTC/0"
+                    timezone3 "EST/-5"
+                    default_timezone "IST"
+                    date_format "%d %b %a"
+                    time_format "%H:%M"
+                    background_color "#b8f76b"
+                    foreground_color "#0d0d0d"
+                    pane_color "#0d0d0d"
+                    arrow_separator1 ""
+                    arrow_separator2 "|"
+                    arrow_separator3 "|"
+                    padding_adjust -1
+                    enable_right_click false
+                    text_align "right"
+                }
+            }
+        }
+        children
+        pane size=2 borderless=true {
+            plugin location="zellij:status-bar"
+        }
+    }
+    tab {
+        pane
+    }
+}
+

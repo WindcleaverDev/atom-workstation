@@ -318,6 +318,32 @@ else
 fi
 
 # ------------------------------------------------------------
+# Zellij datetime plugin
+# ------------------------------------------------------------
+
+section "Zellij datetime plugin"
+
+VERSION="$(manifest_get tools.zellij_datetime.version)"
+CHECKSUM="$(manifest_get assets.zellij_datetime.sha256)"
+PLUGIN_DIR="$HOME/.config/zellij/plugins"
+TARGET="$PLUGIN_DIR/zellij-datetime.wasm"
+
+if [[ -f "$TARGET" && ! -L "$TARGET" ]] &&
+    printf "%s  %s\n" "$CHECKSUM" "$TARGET" |
+    sha256sum --check --status; then
+
+    echo "[SKIP] Zellij datetime $VERSION already installed"
+else
+    WASM="$(download_asset zellij_datetime)"
+
+    mkdir -p "$PLUGIN_DIR"
+    backup_target "$TARGET"
+    install -T -m 644 "$WASM" "$TARGET"
+
+    echo "[OK] Zellij datetime $VERSION installed"
+fi
+
+# ------------------------------------------------------------
 # Yazi
 # ------------------------------------------------------------
 
